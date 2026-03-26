@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FinancialTracker | Dual Entry</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <section id="main-view">
+            <header>
+                <h1>Financial Tracker</h1>
+                <button class="nav-btn" onclick="showPage('history')">View History</button>
+            </header>
+
+            <div class="card balance-box">
+                <h2>Total Balance: <span id="balance">$0.00</span></h2>
+            </div>
+
+            <div class="card"><canvas id="financeChart"></canvas></div>
+
+            <div class="card income-border">
+                <h3 style="color: #4ade80;">+ Add Income</h3>
+                <form id="income-form">
+                    <div class="input-row">
+                        <div class="field"><label>Source</label><input type="text" id="inc-text" placeholder="Salary" required></div>
+                        <div class="field"><label>Amount</label><input type="number" id="inc-amount" placeholder="500" required></div>
+                    </div>
+                    <button class="btn btn-inc">Add Income</button>
+                </form>
+            </div>
+
+            <div class="card expense-border">
+                <h3 style="color: #fb7185;">- Add Expense</h3>
+                <form id="expense-form">
+                    <div class="input-row">
+                        <div class="field"><label>Item</label><input type="text" id="exp-text" placeholder="Rent" required></div>
+                        <div class="field"><label>Amount</label><input type="number" id="exp-amount" placeholder="200" required></div>
+                    </div>
+                    <button class="btn btn-exp">Add Expense</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="history-view" style="display: none;">
+            <header>
+                <h1>History</h1>
+                <button class="nav-btn" onclick="showPage('main')">Back</button>
+            </header>
+            <div class="columns-container">
+                <div class="column"><h3>Income</h3><ul id="income-list" class="list"></ul></div>
+                <div class="column"><h3>Expenses</h3><ul id="expense-list" class="list"></ul></div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
